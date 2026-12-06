@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Services — Sahulat Everyday Home Services</title>
-    <link rel="shortcut icon" href="images/icon.enc" type="image/x-icon" style="width: 2rem;">
-
+  <link rel="shortcut icon" href="images/icon.enc" type="image/x-icon">
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +15,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
   <style>
-    /* ================= SAHULAT DESIGN TOKENS & RESET ================= */
+   
     :root {
       --sahulat-green: #1E7A3E;
       --fresh-green: #2E9B4F;
@@ -51,15 +50,12 @@
       color: var(--sahulat-body);
       background-color: var(--page-white);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     img {
       max-width: 100%;
       display: block;
-       width: 100%;
-  height: 180px;
-  object-fit: cover;
     }
 
     a:focus-visible,
@@ -72,6 +68,14 @@
     .container {
       width: 100%;
       max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Centered compact inner wrapper for cards & gallery sections */
+    .section-inner {
+      width: 100%;
+      max-width: 960px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -89,7 +93,6 @@
       min-height: 72px;
       display: flex;
       align-items: center;
-      z-index: 10;
     }
 
     .nav-inner {
@@ -172,8 +175,8 @@
       color: #FFFFFF;
       border: 1.5px solid var(--sahulat-green);
       border-radius: var(--radius-sm);
-      padding: 10px 18px;
-      font-size: 14px;
+      padding: 9px 16px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
       transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -193,8 +196,8 @@
       color: var(--sahulat-blue);
       border: 1.5px solid #C8D9EC;
       border-radius: var(--radius-sm);
-      padding: 9px 16px;
-      font-size: 14px;
+      padding: 8px 14px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
       transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -284,7 +287,7 @@
       }
     }
 
-    /* ================= 2. SERVICES PAGE HEADER ================= */
+    /*  2. SERVICES PAGE HEADER */
     .services-hero {
       background: linear-gradient(180deg, var(--mint-surface) 0%, var(--page-white) 100%);
       padding: var(--space-6) 0 var(--space-4);
@@ -307,7 +310,7 @@
 
     .hero-title {
       margin: 0 0 12px;
-      font-size: clamp(28px, 4.2vw, 42px);
+      font-size: clamp(28px, 4.2vw, 40px);
       font-weight: 700;
       line-height: 1.18;
       letter-spacing: -0.02em;
@@ -321,61 +324,67 @@
 
     .hero-subtitle {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--sahulat-body);
       max-width: 650px;
     }
 
-    /* ================= 3. SERVICES CARDS WITH IMAGES ================= */
+    /* ================= 3. CENTERED & COMPACT SERVICES CARDS SECTION ================= */
     .services-section {
-      padding: var(--space-8) 0;
+      padding: var(--space-6) 0;
       background-color: var(--page-white);
       border-bottom: 1px solid var(--border-light);
     }
 
     .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
       margin-bottom: var(--space-4);
     }
 
     .section-kicker {
-      display: block;
-      font-size: 13px;
+      display: inline-block;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--sahulat-green);
-      margin-bottom: 6px;
     }
 
     .section-title {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 3.2vw, 32px);
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
       font-weight: 700;
       color: var(--sahulat-ink);
       letter-spacing: -0.015em;
+      line-height: 1.25;
     }
 
     .section-desc {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--sahulat-body);
-      max-width: 620px;
+      max-width: 560px;
     }
 
     .services-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 18px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 700px) {
       .services-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
       }
     }
 
     .service-card {
-      background-color: var(--mint-surface);
+      background-color: var(--page-white);
       border: 1.5px solid var(--border-light);
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -385,16 +394,17 @@
     }
 
     .service-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--sahulat-green);
-      background-color: var(--page-white);
+      transform: translateY(-3px);
+      border-color: var(--fresh-green);
+      background-color: var(--mint-surface);
     }
 
     .service-card-media {
       position: relative;
-      height: 220px;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
-      background-color: #E7F0EA;
+      background-color: var(--mint-surface);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .service-card-media img {
@@ -405,115 +415,155 @@
     }
 
     .service-card:hover .service-card-media img {
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
 
     .service-price-badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       background-color: var(--page-white);
       color: var(--sahulat-ink);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
-      padding: 5px 10px;
+      padding: 4px 9px;
       font-size: 12px;
       font-weight: 700;
     }
 
     .service-card-body {
-      padding: 24px;
+      padding: 18px 20px 20px;
       display: flex;
       flex-direction: column;
       flex: 1;
+    }
+
+    .service-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .service-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      width: fit-content;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: var(--radius-sm);
-      margin-bottom: 12px;
     }
 
     .tag-green {
-      background-color: #E5F3EA;
+      background-color: var(--mint-surface);
       color: var(--sahulat-green);
+      border: 1px solid #CFE3D5;
     }
 
     .tag-blue {
       background-color: var(--blue-tint);
       color: var(--sahulat-blue);
+      border: 1px solid #C8D9EC;
+    }
+
+    .service-sla {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sahulat-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .service-sla i {
+      color: var(--sahulat-blue);
     }
 
     .service-card-title {
-      margin: 0 0 8px;
-      font-size: 20px;
+      margin: 0 0 6px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--sahulat-ink);
+      line-height: 1.3;
     }
 
     .service-card-text {
-      margin: 0 0 16px;
-      font-size: 14px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
       color: var(--sahulat-body);
+      line-height: 1.5;
     }
 
     .service-checklist {
       list-style: none;
-      margin: 0 0 20px;
-      padding: 0;
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      background-color: var(--mint-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
+      gap: 6px;
+      font-size: 12.5px;
       color: var(--sahulat-body);
+    }
+
+    .service-card:hover .service-checklist {
+      background-color: var(--page-white);
     }
 
     .service-checklist li {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 7px;
     }
 
     .service-checklist i {
       color: var(--fresh-green);
+      margin-top: 2px;
+      flex-shrink: 0;
     }
 
     .service-card-footer {
       margin-top: auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* ================= 4. IMAGE GALLERY LAYOUT FOR SERVICES ================= */
+    @media (max-width: 575.98px) {
+      .service-card-footer .btn-primary,
+      .service-card-footer .btn-outline {
+        flex: 1 1 100%;
+      }
+    }
+
+    /* ================= 4. CENTERED & COMPACT SERVICE GALLERY LAYOUT ================= */
     .service-gallery-section {
       background-color: var(--mint-surface);
-      padding: var(--space-8) 0;
+      padding: var(--space-6) 0;
       border-bottom: 1px solid var(--border-light);
     }
 
     .photo-layout-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 640px) {
       .photo-layout-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 960px) {
       .photo-layout-grid {
         grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: 220px;
+        grid-auto-rows: 175px;
       }
 
       .photo-tile-wide {
@@ -529,11 +579,12 @@
     .photo-tile {
       position: relative;
       margin: 0;
+      height: 100%;
+      min-height: 175px;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1.5px solid var(--border-light);
       background-color: var(--page-white);
-      min-height: 220px;
     }
 
     .photo-tile img {
@@ -543,21 +594,39 @@
       transition: transform 0.35s ease;
     }
 
+    .photo-tile:hover {
+      border-color: var(--fresh-green);
+    }
+
     .photo-tile:hover img {
       transform: scale(1.04);
     }
 
     .photo-caption {
       position: absolute;
-      left: 12px;
-      bottom: 12px;
+      left: 10px;
+      bottom: 10px;
+      width: fit-content;
+      max-width: calc(100% - 20px);
       background-color: var(--page-white);
       color: var(--sahulat-ink);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
-      padding: 6px 12px;
-      font-size: 13px;
+      padding: 5px 10px;
+      font-size: 12px;
       font-weight: 600;
+      line-height: 1.3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .service-card,
+      .service-card-media img,
+      .photo-tile img,
+      .btn-primary,
+      .btn-outline {
+        transition-duration: 0.01ms !important;
+        transform: none !important;
+      }
     }
 
     /* ================= 5. BOTTOM SAHULAT FOOTER (PURE CSS) ================= */
@@ -632,7 +701,7 @@
 </head>
 <body>
 
-  <!-- ================= 1. TOP NAVBAR ================= -->
+  <!--  1. TOP NAVBAR  -->
   <header class="sahulat-header">
     <nav class="sahulat-nav" aria-label="Main navigation">
       <div class="container nav-inner">
@@ -687,7 +756,7 @@
   </header>
 
   <main>
-    <!-- ================= 2. SERVICES PAGE HERO ================= -->
+    <!-- . SERVICES PAGE HERO -->
     <section class="services-hero" aria-labelledby="servicesPageTitle">
       <div class="container">
         <span class="eyebrow-pill">
@@ -703,9 +772,9 @@
       </div>
     </section>
 
-    <!-- ================= 3. CORE SERVICES CARDS WITH IMAGES ================= -->
+    <!--  CORE SERVICES CARDS WITH IMAGES-->
     <section class="services-section" id="core-services" aria-labelledby="coreServicesTitle">
-      <div class="container">
+      <div class="section-inner">
         <div class="section-head">
           <span class="section-kicker">4 Everyday Categories</span>
           <h2 class="section-title" id="coreServicesTitle">Explore Our Core Services</h2>
@@ -727,15 +796,20 @@
               <span class="service-price-badge">From PKR 800</span>
             </div>
             <div class="service-card-body">
-              <span class="service-tag tag-green">
-                <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Home Services
-              </span>
+              <div class="service-meta-top">
+                <span class="service-tag tag-green">
+                  <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Home Services
+                </span>
+                <span class="service-sla">
+                  <i class="fa-regular fa-clock" aria-hidden="true"></i> Same-Day Slot
+                </span>
+              </div>
               <h3 class="service-card-title">Plumbing, Electrical & AC Repair</h3>
               <p class="service-card-text">
                 Fast, reliable fixes for leaking pipes, UPS & breaker issues, ceiling fans, and split AC servicing.
               </p>
               <ul class="service-checklist">
-                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Same-day doorstep arrival</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Same-day doorstep arrival across local blocks</li>
                 <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Upfront PKR inspection & repair estimates</li>
               </ul>
               <div class="service-card-footer">
@@ -756,9 +830,14 @@
               <span class="service-price-badge">From PKR 1,500</span>
             </div>
             <div class="service-card-body">
-              <span class="service-tag tag-blue">
-                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Health Care
-              </span>
+              <div class="service-meta-top">
+                <span class="service-tag tag-blue">
+                  <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Health Care
+                </span>
+                <span class="service-sla">
+                  <i class="fa-solid fa-user-shield" aria-hidden="true"></i> Certified Caregivers
+                </span>
+              </div>
               <h3 class="service-card-title">Home Nursing, Physiotherapy & Lab Tests</h3>
               <p class="service-card-text">
                 Compassionate medical care at home including BP/sugar monitoring, elderly care, and sample collection.
@@ -785,9 +864,14 @@
               <span class="service-price-badge">From PKR 150</span>
             </div>
             <div class="service-card-body">
-              <span class="service-tag tag-green">
-                <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> Bills & Top-ups
-              </span>
+              <div class="service-meta-top">
+                <span class="service-tag tag-green">
+                  <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> Bills & Top-ups
+                </span>
+                <span class="service-sla">
+                  <i class="fa-solid fa-receipt" aria-hidden="true"></i> Receipt Verified
+                </span>
+              </div>
               <h3 class="service-card-title">Utility Bills, Internet & Mobile Recharges</h3>
               <p class="service-card-text">
                 Hassle-free assistance for electricity, gas, water, fiber internet bills, and instant mobile packages.
@@ -814,9 +898,14 @@
               <span class="service-price-badge">From PKR 1,200</span>
             </div>
             <div class="service-card-body">
-              <span class="service-tag tag-blue">
-                <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Education
-              </span>
+              <div class="service-meta-top">
+                <span class="service-tag tag-blue">
+                  <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Education
+                </span>
+                <span class="service-sla">
+                  <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Flexible Timings
+                </span>
+              </div>
               <h3 class="service-card-title">Home Tutoring, Quran & Exam Prep</h3>
               <p class="service-card-text">
                 One-on-one home tutors for Matric, O/A Levels, spoken English, and foundational computer skills.
@@ -836,14 +925,14 @@
       </div>
     </section>
 
-    <!-- ================= 4. SERVICE IMAGES GALLERY LAYOUT ================= -->
-    <section class="service-gallery-section" aria-labelledby="galleryLayoutTitle">
-      <div class="container">
+    <!-- 4. SERVICE IMAGES GALLERY LAYOUT  -->
+    <section class="service-gallery-section" id="gallery" aria-labelledby="galleryLayoutTitle">
+      <div class="section-inner">
         <div class="section-head">
           <span class="section-kicker">Services in Action</span>
           <h2 class="section-title" id="galleryLayoutTitle">Trusted Care Across Every Neighborhood</h2>
           <p class="section-desc">
-            A closer look at the everyday home maintenance, wellness, and learning services delivered by Sahulat partners.
+            A closer look at the everyday home maintenance, carpentry, cooling, and electrical work delivered by Sahulat partners.
           </p>
         </div>
 
@@ -860,16 +949,16 @@
           <figure class="photo-tile photo-tile-tall">
             <img
               src="images/gallery7.jpg"
-              alt="Home nurse checking blood pressure for an elderly patient"
+              alt="Carpenter working on wood fixtures and home fittings"
               loading="lazy"
             >
-            <figcaption class="photo-caption">At-Home Carpanter</figcaption>
+            <figcaption class="photo-caption">At-Home Carpenter</figcaption>
           </figure>
 
           <figure class="photo-tile">
             <img
               src="images/s6.jpg"
-              alt="Clean modern kitchen sink and plumbing inspection"
+              alt="Technician servicing home air conditioning unit"
               loading="lazy"
             >
             <figcaption class="photo-caption">AC Repairing</figcaption>
@@ -878,17 +967,17 @@
           <figure class="photo-tile">
             <img
               src="images/s4.jpg"
-              alt="Students learning with guided home tutoring support"
+              alt="Specialist handling home electrical wiring and fixtures"
               loading="lazy"
             >
-            <figcaption class="photo-caption">Personalized Electrition</figcaption>
+            <figcaption class="photo-caption">Personalized Electrician</figcaption>
           </figure>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= 5. BOTTOM SAHULAT FOOTER ================= -->
+  <!-- 5. BOTTOM SAHULAT FOOTER  -->
   <footer class="sahulat-footer">
     <div class="container">
       <div class="footer-grid">
@@ -931,7 +1020,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Sahulat Everyday Services. All rights reserved.</span>
-        <span>Karachi & Local Areas • Pure HTML5 & CSS3</span>
+        <span>Karachi & Local Areas </span>
       </div>
     </div>
   </footer>
