@@ -1,0 +1,155 @@
+/* ================= 3. FOUR CORE SERVICE CATEGORIES ================= */
+.sahulat-categories-section {
+  background-color: var(--page-white);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sahulat-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sahulat-green);
+}
+
+.sahulat-section-title {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.sahulat-section-subtitle {
+  font-size: 0.98rem;
+  color: var(--sahulat-body);
+}
+
+.sahulat-category-card {
+  background-color: var(--mint-surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.sahulat-category-card:hover,
+.sahulat-category-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--sahulat-green);
+  background-color: var(--page-white);
+  box-shadow: 0 12px 26px rgba(15, 42, 74, 0.08);
+}
+
+.sahulat-category-card.is-selected {
+  border-color: var(--sahulat-green);
+  background-color: var(--page-white);
+  box-shadow: 0 0 0 3px rgba(30, 122, 62, 0.16);
+}
+
+.category-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: var(--space-2);
+}
+
+.category-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.icon-green {
+  background-color: #E2F2E7;
+  color: var(--sahulat-green);
+}
+
+.icon-blue {
+  background-color: #E5EFF9;
+  color: var(--sahulat-blue);
+}
+
+.category-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.tag-green {
+  background-color: #E2F2E7;
+  color: var(--sahulat-green);
+}
+
+.tag-blue {
+  background-color: #E5EFF9;
+  color: var(--sahulat-blue);
+}
+
+.category-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--sahulat-ink);
+  margin-bottom: 8px;
+}
+
+.category-card-desc {
+  font-size: 0.92rem;
+  color: var(--sahulat-body);
+  line-height: 1.55;
+  margin-bottom: var(--space-3);
+  flex-grow: 1;
+}
+
+.category-card-footer {
+  margin-top: auto;
+}
+
+.category-select-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--page-white);
+  color: var(--sahulat-green);
+  border: 1.5px solid var(--sahulat-green);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.category-select-btn:hover,
+.category-select-btn[aria-pressed="true"] {
+  background-color: var(--sahulat-green);
+  color: var(--page-white);
+}
+
+.category-select-btn i {
+  transition: transform 0.2s ease;
+}
+
+.category-select-btn:hover i {
+  transform: translateX(3px);
+}
+
+.sahulat-live-status {
+  font-size: 0.88rem;
+  color: var(--sahulat-body);
+  background-color: var(--mint-surface);
+  border-left: 4px solid var(--sahulat-blue);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}

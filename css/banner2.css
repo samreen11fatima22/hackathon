@@ -1,0 +1,163 @@
+/* ================= 5. PROVIDER LISTING GRID ================= */
+.sahulat-providers-section {
+  background-color: var(--page-white);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.provider-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--mint-surface);
+  color: var(--sahulat-ink);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.sahulat-filter-bar {
+  background-color: var(--mint-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.sahulat-filter-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sahulat-ink);
+  margin-bottom: 6px;
+}
+
+.sahulat-filter-control {
+  background-color: var(--page-white);
+  color: var(--sahulat-body);
+  border: 1.5px solid #C8D8CC;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sahulat-filter-control:focus {
+  border-color: var(--sahulat-green);
+  box-shadow: 0 0 0 3px rgba(30, 122, 62, 0.15);
+}
+
+/* Provider Card */
+.sahulat-provider-card {
+  background-color: var(--mint-surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.sahulat-provider-card:hover,
+.sahulat-provider-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--sahulat-green);
+  background-color: var(--page-white);
+  box-shadow: 0 12px 26px rgba(15, 42, 74, 0.08);
+}
+
+.provider-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.provider-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sahulat-ink);
+  margin-bottom: 2px;
+}
+
+.provider-service-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sahulat-blue);
+}
+
+.sahulat-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #E2F2E7;
+  color: var(--sahulat-green);
+  border: 1px solid rgba(46, 155, 79, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.provider-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 8px;
+  margin-bottom: 10px;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.88rem;
+}
+
+.provider-rating-value {
+  font-weight: 700;
+  color: var(--sahulat-ink);
+}
+
+.provider-rate-pkr {
+  font-weight: 600;
+  color: var(--sahulat-green);
+}
+
+.provider-areas-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.provider-area-chip {
+  background-color: var(--page-white);
+  color: var(--sahulat-body);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.provider-card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.provider-card-actions .btn-sahulat-primary {
+  width: 100%;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+}
+
+.provider-empty-state {
+  background-color: var(--mint-surface);
+  border: 1.5px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+}

@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahulat — One App for Everyday Home Services</title>
+  <link rel="shortcut icon" href="images/icon.enc" type="image/x-icon" style="width: 2rem;">
+
+  <!-- Google Fonts: Inter (Required by Sahulat Design System) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom Sahulat CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/service.css">
+  <link rel="stylesheet" href="css/banner1.css">
+  <link rel="stylesheet" href="css/banner2.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/reviews.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+  <!-- ================= 1. RESPONSIVE SAHULAT NAVBAR ================= -->
+  <header class="sahulat-header" id="topHeader">
+    <nav class="navbar navbar-expand-lg sahulat-navbar" aria-label="Main navigation">
+      <!-- AOS applied inside sticky wrapper to prevent sticky/collapse glitches -->
+      <div class="container" data-aos="fade-down" data-aos-duration="600">
+
+        <!-- Sahulat Logo -->
+        <a class="sahulat-brand" href="index.html">
+          <span class="sahulat-logo-icon" aria-hidden="true">
+            <i class="fa-solid fa-house-circle-check"></i>
+          </span>
+          <span class="sahulat-logo-text">
+            Sahulat <small class="sahulat-tagline d-none d-sm-inline">سہولت</small>
+          </span>
+        </a>
+
+        <!-- Mobile Right Controls: My Bookings Pill + Hamburger (Zero Overflow at 375px) -->
+        <div class="d-flex d-lg-none align-items-center gap-2">
+          <a href="#my-bookings" class="btn-sahulat-outline btn-sm-compact">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span>Bookings</span>
+          </a>
+          <button
+            class="sahulat-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#sahulatNavbarCollapse"
+            aria-controls="sahulatNavbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Collapsible Nav Links -->
+        <div class="collapse navbar-collapse" id="sahulatNavbarCollapse">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="service.html" target="_blank">Service</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#providers">Providers</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#my-bookings">My Bookings</a>
+            </li>
+          </ul>
+
+          <!-- Desktop Right Actions -->
+          <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
+            <button type="button" class="btn-lang-toggle" id="langToggleBtn" aria-label="Switch language">
+              <i class="fa-solid fa-globe" aria-hidden="true"></i>
+              <span>EN / اردو</span>
+            </button>
+            <a href="#providers" class="btn-sahulat-primary">
+              <span>Book a Service</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <div class="hero">
+    
+  </div>
+
+  <!-- 2. HERO SECTION WITH SEARCH BOX -->
+  <main>
+    <section class="sahulat-hero" aria-labelledby="heroHeading">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+
+          <!-- Left Column: Heading, Search Box & Quick Categories -->
+          <div class="col-lg-6" data-aos="fade-up" data-aos-duration="650">
+            <div class="sahulat-badge-pill mb-3">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Verified Household Professionals Across Pakistan</span>
+            </div>
+
+            <h1 class="sahulat-hero-title mb-3" id="heroHeading">
+              Trusted Home Services, <span class="text-sahulat-green">Booked in Minutes.</span>
+            </h1>
+
+            <p class="sahulat-hero-subtitle mb-4">
+              From certified electricians and plumbers to health appointments, utility bills, and home tutoring—get reliable help at your doorstep in Urdu or English.
+            </p>
+
+            <!-- Hero Search Box (Core Task 1 Requirement) -->
+            <form class="sahulat-search-box mb-3" action="#providers" role="search" aria-label="Search home services">
+              <div class="search-input-group">
+                <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                <label for="heroSearchInput" class="visually-hidden">Search service or area</label>
+                <input
+                  type="text"
+                  id="heroSearchInput"
+                  class="form-control sahulat-search-input"
+                  placeholder="Search plumber, electrician, AC repair, Gulshan..."
+                >
+              </div>
+              <button type="submit" class="btn-sahulat-primary search-submit-btn">
+                Search
+              </button>
+            </form>
+
+            <!-- Quick Trust Indicators -->
+            <div class="d-flex flex-wrap align-items-center gap-3 small sahulat-trust-row">
+              <span><i class="fa-solid fa-circle-check text-fresh-green me-1" aria-hidden="true"></i> CNIC Verified Staff</span>
+              <span><i class="fa-solid fa-circle-check text-fresh-green me-1" aria-hidden="true"></i> Transparent PKR Rates</span>
+              <span><i class="fa-solid fa-circle-check text-sahulat-blue me-1" aria-hidden="true"></i> Instant Slot Booking</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Placeholder Image Card -->
+          <div class="col-lg-6" data-aos="fade-left" data-aos-duration="700" data-aos-delay="100">
+            <div class="sahulat-hero-visual">
+              <div class="hero-image-card">
+               
+                <img
+                  src="images/sahulat.png"
+                  alt="Sahulat verified home service technician assisting a household"
+                >
+              </div>
+
+              <!-- Floating Info Card -->
+              <div class="hero-status-card">
+                <div class="status-icon-box" aria-hidden="true">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                  <div class="fw-semibold text-ink">Same-Day Home Visit</div>
+                  <div class="small text-body-muted">Average arrival within 60 mins</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- services section -->
+    <section class="sahulat-categories-section" id="services" aria-labelledby="categoriesHeading">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="row align-items-end justify-content-between g-3 mb-4" data-aos="fade-up" data-aos-duration="600">
+          <div class="col-lg-7">
+            <span class="sahulat-kicker d-inline-flex align-items-center gap-2 mb-2">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span>Core Service Categories</span>
+            </span>
+            <h2 class="sahulat-section-title mb-2" id="categoriesHeading">
+              Everything Your Household Needs in One Place
+            </h2>
+            <p class="sahulat-section-subtitle mb-0">
+              Choose a category below to browse verified local providers, compare transparent PKR rates, or manage household tasks.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <button
+              type="button"
+              class="btn-sahulat-outline"
+              id="resetCategoryFilterBtn"
+              aria-label="Show all 4 service categories"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Show All Categories</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-3 g-md-4" role="list" aria-label="Sahulat service categories">
+
+          <!-- Category 1: Home Services -->
+          <div class="col-12 col-md-6 col-xl-3" role="listitem" data-aos="fade-up" data-aos-delay="50">
+            <article class="sahulat-category-card" data-category="home-services">
+              <div class="category-card-top">
+                <div class="category-icon-wrap icon-green" aria-hidden="true">
+                  <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <span class="category-tag tag-green">Most Booked</span>
+              </div>
+
+              <h3 class="category-card-title">Home Services</h3>
+              <p class="category-card-desc">
+                Plumbing, electrical repairs, AC servicing, deep cleaning, and carpentry with verified home visits.
+              </p>
+
+              <div class="category-card-footer">
+                <button
+                  type="button"
+                  class="category-select-btn"
+                  data-select-category="Home Services"
+                  aria-pressed="false"
+                  aria-label="Browse Home Services providers"
+                >
+                  <span>Explore Providers</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 2: Health -->
+          <div class="col-12 col-md-6 col-xl-3" role="listitem" data-aos="fade-up" data-aos-delay="100">
+            <article class="sahulat-category-card" data-category="health">
+              <div class="category-card-top">
+                <div class="category-icon-wrap icon-blue" aria-hidden="true">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <span class="category-tag tag-blue">Care & Labs</span>
+              </div>
+
+              <h3 class="category-card-title">Health</h3>
+              <p class="category-card-desc">
+                Doctor consultations, home nursing care, physiotherapy sessions, and diagnostic lab sample bookings.
+              </p>
+
+              <div class="category-card-footer">
+                <button
+                  type="button"
+                  class="category-select-btn"
+                  data-select-category="Health"
+                  aria-pressed="false"
+                  aria-label="Browse Health service providers"
+                >
+                  <span>Explore Providers</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 3: Bills & Top-ups -->
+          <div class="col-12 col-md-6 col-xl-3" role="listitem" data-aos="fade-up" data-aos-delay="150">
+            <article class="sahulat-category-card" data-category="bills-topups">
+              <div class="category-card-top">
+                <div class="category-icon-wrap icon-green" aria-hidden="true">
+                  <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <span class="category-tag tag-green">Quick Pay</span>
+              </div>
+
+              <h3 class="category-card-title">Bills & Top-ups</h3>
+              <p class="category-card-desc">
+                Track and pay electricity, gas, water, and internet bills alongside mobile balance and package top-ups.
+              </p>
+
+              <div class="category-card-footer">
+                <button
+                  type="button"
+                  class="category-select-btn"
+                  data-select-category="Bills & Top-ups"
+                  aria-pressed="false"
+                  aria-label="Browse Bills and Top-ups services"
+                >
+                  <span>Explore Services</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category 4: Education -->
+          <div class="col-12 col-md-6 col-xl-3" role="listitem" data-aos="fade-up" data-aos-delay="200">
+            <article class="sahulat-category-card" data-category="education">
+              <div class="category-card-top">
+                <div class="category-icon-wrap icon-blue" aria-hidden="true">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="category-tag tag-blue">Home & Online</span>
+              </div>
+
+              <h3 class="category-card-title">Education</h3>
+              <p class="category-card-desc">
+                Qualified subject tutors, exam prep, Quran & language mentors, and skill coaches for students.
+              </p>
+
+              <div class="category-card-footer">
+                <button
+                  type="button"
+                  class="category-select-btn"
+                  data-select-category="Education"
+                  aria-pressed="false"
+                  aria-label="Browse Education tutors and services"
+                >
+                  <span>Explore Tutors</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+    </section>
+    <!-- banner1 -->
+     <!-- ================= 4. BANNER SECTION WITH BACKGROUND IMAGE ================= -->
+    <section class="sahulat-feature-banner" id="banner-showcase" aria-labelledby="bannerFeatureHeading">
+      <div class="container">
+        <div class="sahulat-banner-frame" data-aos="fade-up" data-aos-duration="650">
+
+          <!-- Decorative Background Image Layer (Screen-reader hidden; contrast scrim above it) -->
+          <div class="sahulat-banner-bg" role="img" aria-label="Modern bright home interior with Sahulat household care service"></div>
+
+          <!-- High-Contrast Overlay Scrim for Text Readability -->
+          <div class="sahulat-banner-scrim" aria-hidden="true"></div>
+
+          <!-- Flowing Editorial Text & Big Heading Over Background Image -->
+          <div class="sahulat-banner-content">
+            <span class="banner-eyebrow-chip">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+              <span>Sahulat Care Guarantee</span>
+            </span>
+
+            <h2 class="sahulat-banner-big-heading" id="bannerFeatureHeading">
+              Reliable Help at Your Doorstep—Every Day, Every Street.
+            </h2>
+
+            <p class="sahulat-banner-flow-text">
+              Book background-checked technicians, health specialists, bill support, and home tutors with upfront PKR pricing and real-time status updates—without stress or hidden charges.
+            </p>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
+              <a href="#providers" class="btn-sahulat-primary">
+                <span>Browse Verified Providers</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="#my-bookings" class="btn-banner-secondary">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                <span>Track My Bookings</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!--  -->
+    <!-- ================= 5. VERIFIED PROVIDER LISTING GRID ================= -->
+    <section class="sahulat-providers-section" id="providers" aria-labelledby="providersHeading">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="row align-items-end justify-content-between g-3 mb-4" data-aos="fade-up" data-aos-duration="600">
+          <div class="col-lg-7">
+            <span class="sahulat-kicker d-inline-flex align-items-center gap-2 mb-2">
+              <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+              <span>Verified Local Specialists</span>
+            </span>
+            <h2 class="sahulat-section-title mb-2" id="providersHeading">
+              Browse Trusted Service Providers
+            </h2>
+            <p class="sahulat-section-subtitle mb-0">
+              Filter by service category or neighborhood area, inspect ratings and PKR rates, and open a provider profile to book.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <span class="provider-count-badge" id="providerResultCount" role="status" aria-live="polite">
+              Showing verified providers
+            </span>
+          </div>
+        </div>
+
+        <!-- Accessible Filter Bar (Category + Area + Reset) -->
+        <form class="sahulat-filter-bar mb-4" id="providerFilterForm" aria-label="Filter service providers">
+          <div class="row g-3 align-items-end">
+
+            <!-- Category Filter -->
+            <div class="col-12 col-md-5">
+              <label for="filterCategorySelect" class="form-label sahulat-filter-label">
+                Service Category
+              </label>
+              <select id="filterCategorySelect" class="form-select sahulat-filter-control">
+                <option value="all">All Categories</option>
+                <option value="Home Services">Home Services</option>
+                <option value="Health">Health</option>
+                <option value="Bills & Top-ups">Bills & Top-ups</option>
+                <option value="Education">Education</option>
+              </select>
+            </div>
+
+            <!-- Area Filter -->
+            <div class="col-12 col-md-5">
+              <label for="filterAreaSelect" class="form-label sahulat-filter-label">
+                Service Area
+              </label>
+              <select id="filterAreaSelect" class="form-select sahulat-filter-control">
+                <option value="all">All Areas</option>
+                <option value="Karsaz">Karsaz</option>
+                <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</option>
+                <option value="PECHS">PECHS</option>
+                <option value="DHA Phase 5">DHA Phase 5</option>
+                <option value="Clifton">Clifton</option>
+              </select>
+            </div>
+
+            <!-- Reset Filters Button -->
+            <div class="col-12 col-md-2 d-grid">
+              <button
+                type="button"
+                class="btn-sahulat-outline h-100 py-2"
+                id="resetProviderFiltersBtn"
+                aria-label="Reset category and area filters"
+              >
+                <i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+        <!-- Dynamic Provider Cards Grid -->
+        <div class="row g-3 g-md-4" id="providersGrid" role="list" aria-label="Service providers list">
+          <!-- Populated dynamically via JavaScript from providers.json (with clean fallback) -->
+        </div>
+
+      </div>
+    </section>
+    <!-- ================= CENTERED PINTEREST-STYLE GRID MASONRY GALLERY ================= -->
+    <section class="sahulat-pin-gallery-section" id="gallery" aria-labelledby="pinGalleryHeading">
+      <div class="container">
+
+        <!-- Centered Section Header -->
+        <div class="sahulat-gallery-header text-center mx-auto mb-4" data-aos="fade-up" data-aos-duration="600">
+          <span class="sahulat-kicker d-inline-flex align-items-center justify-content-center gap-2 mb-2">
+            <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+            <span>Sahulat Visual Board</span>
+          </span>
+          <h2 class="sahulat-section-title mb-2" id="pinGalleryHeading">
+            Explore Everyday Home & Care Moments
+          </h2>
+          <p class="sahulat-section-subtitle mb-0">
+            A centered Pinterest-style board showcasing trusted home services, health care, utility bill support, and home tutoring.
+          </p>
+        </div>
+
+        <!-- Centered CSS Grid Masonry Board -->
+        <div class="sahulat-pin-board-wrap">
+          <div class="sahulat-pin-grid" role="list" aria-label="Centered masonry gallery of Sahulat services">
+
+            <!-- Pin 1: Tall Portrait -->
+            <article class="pin-card pin-span-3" role="listitem" data-aos="fade-up" data-aos-delay="50">
+              <div class="pin-img-box pin-ratio-portrait">
+                <img
+                  src="images/gallery1.jpg"
+                  alt="Home maintenance specialist organizing tools for a household visit"
+                  loading="lazy"
+                >
+              </div>
+              <div class="pin-card-body">
+                <span class="pin-chip chip-green">Home Services</span>
+                <h3 class="pin-card-title">Plumbing & Home Repairs</h3>
+                <p class="pin-card-text">Prompt local technicians for leaks, fittings, and routine upkeep.</p>
+              </div>
+            </article>
+
+            <!-- Pin 2: Square / Crisp -->
+            <article class="pin-card pin-span-2" role="listitem" data-aos="fade-up" data-aos-delay="100">
+              <div class="pin-img-box pin-ratio-square">
+                <img
+                  src="images/gallery2.jpg"
+                  alt="Healthcare specialist reviewing wellness notes for home care"
+                  loading="lazy"
+                >
+              </div>
+              <div class="pin-card-body">
+                <span class="pin-chip chip-blue">Health</span>
+                <h3 class="pin-card-title">Home Wellness & Checkups</h3>
+                <p class="pin-card-text">Convenient care, nursing assistance, and diagnostic bookings.</p>
+              </div>
+            </article>
+
+            <!-- Pin 3: Tall Portrait -->
+            <article class="pin-card pin-span-3" role="listitem" data-aos="fade-up" data-aos-delay="150">
+              <div class="pin-img-box pin-ratio-portrait">
+                <img
+                  src="images/gallery9.jpg"
+                  alt="Student studying with books and notebooks during a tutoring session"
+                  loading="lazy"
+                >
+              </div>
+              <div class="pin-card-body">
+                <span class="pin-chip chip-blue">Education</span>
+                <h3 class="pin-card-title">Personal Home Tutoring</h3>
+                <p class="pin-card-text">Focused academic support for school subjects and exam prep.</p>
+              </div>
+            </article>
+
+            <!-- Pin 4: Landscape -->
+            <article class="pin-card pin-span-2" role="listitem" data-aos="fade-up" data-aos-delay="200">
+              <div class="pin-img-box pin-ratio-landscape">
+                <img
+                  src="images/gallery5.jpg"
+                  alt="Monthly household bills and expense planning sheets on a desk"
+                  loading="lazy"
+                >
+              </div>
+              <div class="pin-card-body">
+                <span class="pin-chip chip-green">Bills & Top-ups</span>
+                <h3 class="pin-card-title">Monthly Bills Made Simple</h3>
+                <p class="pin-card-text">Keep track of utility bills and mobile recharges in one place.</p>
+              </div>
+            </article>
+
+            <!-- Pin 5: Square / Crisp -->
+            <article class="pin-card pin-span-2" role="listitem" data-aos="fade-up" data-aos-delay="250">
+              <div class="pin-img-box pin-ratio-square">
+                <img
+                  src="images/gallery7.jpg"
+                  alt="Technician inspecting home electrical wiring cleanly"
+                  loading="lazy"
+                >
+              </div>
+              <div class="pin-card-body">
+                <span class="pin-chip chip-green">Home Services</span>
+                <h3 class="pin-card-title">Electrical & AC Care</h3>
+                <p class="pin-card-text">Safe diagnostics and clear PKR pricing before work starts.</p>
+              </div>
+            </article>
+
+            <!-- Pin 6: Landscape -->
+            <article class="pin-card pin-span-2" role="listitem" data-aos="fade-up" data-aos-delay="300">
+              <div class="pin-img-box pin-ratio-landscape">
+                <img
+                  src="images/gallery8.jpg"
+                  alt="Friendly learning and guidance session in a bright workspace"
+                  loading="lazy"
+                >
+              </div>
+              <div class="pin-card-body">
+                <span class="pin-chip chip-blue">Community</span>
+                <h3 class="pin-card-title">Trusted Neighborhood Support</h3>
+                <p class="pin-card-text">Designed for families across local areas in Urdu and English.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    
+
+  <main>
+   
+     
+    
+
+    <!--  CONTACT FORM  -->
+    <section class="sahulat-contact-main" aria-labelledby="contactFormHeading">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+
+          <!-- Left Column: Direct Contact Cards -->
+          <div class="col-lg-5">
+            <div class="d-flex flex-column gap-3">
+
+              <article class="contact-info-tile">
+                <div class="contact-tile-icon icon-green" aria-hidden="true">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                  <h2 class="h6 fw-bold text-ink mb-1">Instant WhatsApp Assistance</h2>
+                  <p class="small text-body-muted mb-2">Share photos of a plumbing or electrical issue for quick PKR estimates.</p>
+                  <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" class="contact-tile-link">
+                    +92 300 1234567 <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+
+              <article class="contact-info-tile">
+                <div class="contact-tile-icon icon-blue" aria-hidden="true">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div>
+                  <h2 class="h6 fw-bold text-ink mb-1">Email & Corporate Inquiries</h2>
+                  <p class="small text-body-muted mb-2">For receipts, provider onboarding, or household subscription plans.</p>
+                  <a href="mailto:support@sahulat.pk" class="contact-tile-link link-blue">
+                    support@sahulat.pk
+                  </a>
+                </div>
+              </article>
+
+              <article class="contact-info-tile">
+                <div class="contact-tile-icon icon-green" aria-hidden="true">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h2 class="h6 fw-bold text-ink mb-1">Karachi Operations Hub</h2>
+                  <p class="small text-body-muted mb-1">Main Shahrah-e-Faisal, near Karsaz, Karachi, Pakistan</p>
+                  <span class="small fw-semibold text-sahulat-green">Mon – Sun • 8:00 AM to 11:00 PM</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Right Column: Accessible Contact Form -->
+          <div class="col-lg-7">
+            <div class="sahulat-contact-form-card">
+              <div class="mb-4">
+                <span class="sahulat-kicker d-inline-block mb-1">Send a Direct Message</span>
+                <h2 class="h3 fw-bold text-ink mb-2" id="contactFormHeading">How Can We Help You Today?</h2>
+                <p class="small text-body-muted mb-0">
+                  Fields marked with <span class="text-danger fw-bold">*</span> are required.
+                </p>
+              </div>
+
+              <form action="#contact-submitted" method="get" class="sahulat-pure-form">
+                <!-- CSS-Only Quick Topic Radio Chips -->
+                <fieldset class="mb-4 border-0 p-0">
+                  <legend class="sahulat-filter-label mb-2">Select Topic:</legend>
+                  <div class="d-flex flex-wrap gap-2">
+                    <input type="radio" name="quick_topic" id="topicBooking" value="Booking Help" class="topic-radio-input visually-hidden" checked>
+                    <label for="topicBooking" class="topic-chip-label">Booking Help</label>
+
+                    <input type="radio" name="quick_topic" id="topicProvider" value="Verified Provider Query" class="topic-radio-input visually-hidden">
+                    <label for="topicProvider" class="topic-chip-label">Verified Provider Query</label>
+
+                    <input type="radio" name="quick_topic" id="topicBilling" value="Billing & PKR Rates" class="topic-radio-input visually-hidden">
+                    <label for="topicBilling" class="topic-chip-label">Billing & PKR Rates</label>
+
+                    <input type="radio" name="quick_topic" id="topicUrgent" value="Urgent Home Visit" class="topic-radio-input visually-hidden">
+                    <label for="topicUrgent" class="topic-chip-label">Urgent Home Visit</label>
+                  </div>
+                </fieldset>
+
+                <div class="row g-3">
+                  <!-- Full Name -->
+                  <div class="col-12 col-md-6">
+                    <label for="contactName" class="form-label sahulat-filter-label">
+                      Full Name <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="contactName"
+                      name="name"
+                      class="form-control sahulat-filter-control"
+                      placeholder="e.g., Ayesha Khan"
+                      minlength="2"
+                      required
+                    >
+                    <span class="sahulat-field-hint">Enter at least 2 characters.</span>
+                  </div>
+
+                  <!-- Phone Number -->
+                  <div class="col-12 col-md-6">
+                    <label for="contactPhone" class="form-label sahulat-filter-label">
+                      Mobile Number (Pakistan) <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="contactPhone"
+                      name="phone"
+                      class="form-control sahulat-filter-control"
+                      placeholder="0300-1234567"
+                      pattern="^(\+92|0)?3[0-9]{2}-?[0-9]{7}$"
+                      required
+                    >
+                    <span class="sahulat-field-hint">Format: 0300-1234567 or +923001234567.</span>
+                  </div>
+
+                  <!-- Area -->
+                  <div class="col-12 col-md-6">
+                    <label for="contactArea" class="form-label sahulat-filter-label">
+                      Neighborhood / Area <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="contactArea"
+                      name="area"
+                      class="form-select sahulat-filter-control"
+                      required
+                    >
+                      <option value="">Select your area...</option>
+                      <option value="Karsaz">Karsaz</option>
+                      <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</option>
+                      <option value="PECHS">PECHS</option>
+                      <option value="DHA Phase 5">DHA Phase 5</option>
+                      <option value="Clifton">Clifton</option>
+                      <option value="Other">Other Area</option>
+                    </select>
+                    <span class="sahulat-field-hint">Choose your service area.</span>
+                  </div>
+
+                  <!-- Preferred Time -->
+                  <div class="col-12 col-md-6">
+                    <label for="contactSlot" class="form-label sahulat-filter-label">
+                      Preferred Callback Window
+                    </label>
+                    <select id="contactSlot" name="callback_slot" class="form-select sahulat-filter-control">
+                      <option value="Anytime Today">Anytime Today</option>
+                      <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                      <option value="Afternoon (12 PM – 5 PM)">Afternoon (12 PM – 5 PM)</option>
+                      <option value="Evening (5 PM – 10 PM)">Evening (5 PM – 10 PM)</option>
+                    </select>
+                    <span class="sahulat-field-hint">Optional callback preference.</span>
+                  </div>
+
+                  <!-- Message -->
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label sahulat-filter-label">
+                      Message Details <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="contactMessage"
+                      name="message"
+                      rows="4"
+                      minlength="10"
+                      maxlength="400"
+                      class="form-control sahulat-filter-control"
+                      placeholder="Describe your service request, problem details, or question..."
+                      required
+                    ></textarea>
+                    <span class="sahulat-field-hint">Minimum 10 characters required.</span>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn-sahulat-primary w-100 py-3">
+                      <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                      <span>Send Support Request</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- CSS :target Confirmation Banner (Triggers when submitted to #contact-submitted) -->
+              <div id="contact-submitted" class="sahulat-success-box mt-4" role="status" aria-live="polite">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="success-check-circle" aria-hidden="true">
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+                  <div>
+                    <h3 class="h6 fw-bold text-ink mb-1">Support Request Submitted</h3>
+                    <p class="small text-body-muted mb-0">
+                      Thank you! Your message has been recorded for our Sahulat support team. For immediate urgent help, call <strong>021-111-SAHULAT</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PURE HTML <details> FAQ ACCORDION ================= -->
+    <section class="sahulat-faq-section" aria-labelledby="faqHeading">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="text-center mb-4">
+              <span class="sahulat-kicker d-inline-block mb-1">Common Questions</span>
+              <h2 class="sahulat-section-title mb-2" id="faqHeading">Frequently Asked Support Questions</h2>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              <details class="sahulat-details-card" open>
+                <summary class="sahulat-details-summary">
+                  <span>How are Sahulat service providers verified?</span>
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </summary>
+                <div class="sahulat-details-body">
+                  Every technician, health specialist, and tutor goes through CNIC verification, skill review, and local checks before receiving the Verified badge.
+                </div>
+              </details>
+
+              <details class="sahulat-details-card">
+                <summary class="sahulat-details-summary">
+                  <span>Can I reschedule or cancel a booking?</span>
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </summary>
+                <div class="sahulat-details-body">
+                  Yes—check your booking status in <strong>My Bookings</strong> or contact our helpline before your scheduled visit slot.
+                </div>
+              </details>
+
+              <details class="sahulat-details-card">
+                <summary class="sahulat-details-summary">
+                  <span>Are PKR price ranges shown upfront?</span>
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </summary>
+                <div class="sahulat-details-body">
+                  Yes—provider cards and profiles display transparent PKR rates so households know expected costs in advance.
+                </div>
+              </details>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- rewies -->
+   <!-- ================= REVIEWS SECTION WITH PLACEHOLDER IMAGES (PURE HTML + CSS) ================= -->
+    <section class="sahulat-reviews-section" id="reviews" aria-labelledby="reviewsHeading">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="row align-items-end justify-content-between g-3 mb-4">
+          <div class="col-lg-8">
+            <span class="sahulat-kicker d-inline-flex align-items-center gap-2 mb-2">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <span>Neighborhood Feedback</span>
+            </span>
+            <h2 class="sahulat-section-title mb-2" id="reviewsHeading">
+              What Local Families Say About Sahulat
+            </h2>
+            <p class="sahulat-section-subtitle mb-0">
+              Honest feedback from households across local areas on punctuality, upfront PKR pricing, and dependable home care.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <span class="review-summary-pill">
+              <i class="fa-solid fa-star text-warning" aria-hidden="true"></i>
+              <span>4.9 / 5 Average Rating</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Responsive Reviews Grid -->
+        <div class="row g-3 g-md-4" role="list" aria-label="Customer reviews">
+
+          <!-- Review Card 1 -->
+          <div class="col-12 col-md-6 col-xl-4" role="listitem">
+            <article class="sahulat-review-card">
+              <div class="review-card-top">
+                <div class="review-author-group">
+                  <div class="review-avatar-box">
+                    <img
+                      src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80"
+                      alt="Placeholder portrait of reviewer Hina Siddiqui"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3 class="review-author-name">Hina Siddiqui</h3>
+                    <span class="review-author-area">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      Karsaz • Home Services
+                    </span>
+                  </div>
+                </div>
+                <span class="review-score-tag" aria-label="Rated 5 out of 5">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i> 5.0
+                </span>
+              </div>
+
+              <blockquote class="review-quote">
+                “The technician arrived right on time, checked the water tank leak carefully, and kept the final bill within the exact PKR range shared upfront.”
+              </blockquote>
+
+              <div class="review-card-footer">
+                <span class="review-tag-chip chip-green">Verified Booking</span>
+                <span class="review-date-text">2 days ago</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Review Card 2 -->
+          <div class="col-12 col-md-6 col-xl-4" role="listitem">
+            <article class="sahulat-review-card">
+              <div class="review-card-top">
+                <div class="review-author-group">
+                  <div class="review-avatar-box">
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80"
+                      alt="Placeholder portrait of reviewer Farhan Malik"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3 class="review-author-name">Farhan Malik</h3>
+                    <span class="review-author-area">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      Gulshan-e-Iqbal • Education
+                    </span>
+                  </div>
+                </div>
+                <span class="review-score-tag" aria-label="Rated 4.9 out of 5">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i> 4.9
+                </span>
+              </div>
+
+              <blockquote class="review-quote">
+                “Finding a patient home tutor for maths and science used to take weeks. Through Sahulat, we matched quickly and our child’s confidence improved.”
+              </blockquote>
+
+              <div class="review-card-footer">
+                <span class="review-tag-chip chip-blue">Home Tutoring</span>
+                <span class="review-date-text">1 week ago</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Review Card 3 -->
+          <div class="col-12 col-md-6 col-xl-4" role="listitem">
+            <article class="sahulat-review-card">
+              <div class="review-card-top">
+                <div class="review-author-group">
+                  <div class="review-avatar-box">
+                    <img
+                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80"
+                      alt="Placeholder portrait of reviewer Mehwish Tariq"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3 class="review-author-name">Mehwish Tariq</h3>
+                    <span class="review-author-area">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      PECHS • Health Care
+                    </span>
+                  </div>
+                </div>
+                <span class="review-score-tag" aria-label="Rated 4.9 out of 5">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i> 4.9
+                </span>
+              </div>
+
+              <blockquote class="review-quote">
+                “Very polite and attentive home care support for an elderly family member. Clear communication from start to finish made everything hassle-free.”
+              </blockquote>
+
+              <div class="review-card-footer">
+                <span class="review-tag-chip chip-blue">Health Care</span>
+                <span class="review-date-text">2 weeks ago</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Review Card 4 -->
+          <div class="col-12 col-md-6 col-xl-4" role="listitem">
+            <article class="sahulat-review-card">
+              <div class="review-card-top">
+                <div class="review-author-group">
+                  <div class="review-avatar-box">
+                    <img
+                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80"
+                      alt="Placeholder portrait of reviewer Usman Qureshi"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3 class="review-author-name">Usman Qureshi</h3>
+                    <span class="review-author-area">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      DHA Phase 5 • Bills & Top-ups
+                    </span>
+                  </div>
+                </div>
+                <span class="review-score-tag" aria-label="Rated 4.8 out of 5">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i> 4.8
+                </span>
+              </div>
+
+              <blockquote class="review-quote">
+                “Managing monthly utility bills and mobile recharges alongside household repairs in one clean place saves so much time every month.”
+              </blockquote>
+
+              <div class="review-card-footer">
+                <span class="review-tag-chip chip-green">Bills & Top-ups</span>
+                <span class="review-date-text">3 weeks ago</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Review Card 5 -->
+          <div class="col-12 col-md-6 col-xl-4" role="listitem">
+            <article class="sahulat-review-card">
+              <div class="review-card-top">
+                <div class="review-author-group">
+                  <div class="review-avatar-box">
+                    <img
+                      src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=240&q=80"
+                      alt="Placeholder portrait of reviewer Nadia Raza"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3 class="review-author-name">Nadia Raza</h3>
+                    <span class="review-author-area">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      Clifton • Home Services
+                    </span>
+                  </div>
+                </div>
+                <span class="review-score-tag" aria-label="Rated 5 out of 5">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i> 5.0
+                </span>
+              </div>
+
+              <blockquote class="review-quote">
+                “Clean workspace habits and straightforward guidance on electrical switchboard safety. Easily our go-to option for reliable home fixes.”
+              </blockquote>
+
+              <div class="review-card-footer">
+                <span class="review-tag-chip chip-green">Verified Booking</span>
+                <span class="review-date-text">1 month ago</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Review Card 6 -->
+          <div class="col-12 col-md-6 col-xl-4" role="listitem">
+            <article class="sahulat-review-card">
+              <div class="review-card-top">
+                <div class="review-author-group">
+                  <div class="review-avatar-box">
+                    <img
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=240&q=80"
+                      alt="Placeholder portrait of reviewer Saad Baig"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div>
+                    <h3 class="review-author-name">Saad Baig</h3>
+                    <span class="review-author-area">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      Karsaz • Health Care
+                    </span>
+                  </div>
+                </div>
+                <span class="review-score-tag" aria-label="Rated 4.9 out of 5">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i> 4.9
+                </span>
+              </div>
+
+              <blockquote class="review-quote">
+                “Simple interface, readable text, and fast responses when we needed an at-home checkup schedule. Feels thoughtfully built for families.”
+              </blockquote>
+
+              <div class="review-card-footer">
+                <span class="review-tag-chip chip-blue">Health Care</span>
+                <span class="review-date-text">1 month ago</span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- banner3 -->
+     <!-- ================= BANNER SECTION (ONLY BACKGROUND IMAGE BEHIND) ================= -->
+    <!-- <section class="sahulat-bg-only-banner" id="banner" aria-labelledby="bgBannerHeading">
+      <div class="container">
+        <div class="sahulat-bg-banner-card">
+          <span class="sahulat-banner-eyebrow">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Trusted Everyday Care</span>
+          </span>
+          <h2 class="sahulat-bg-banner-title" id="bgBannerHeading">
+            Reliable Help for Every Corner of Your Home
+          </h2>
+          <p class="sahulat-bg-banner-desc">
+            Connect with verified local specialists for repairs, health care, utility bills, and tutoring—with clear PKR pricing and zero hassle.
+          </p>
+          <div class="sahulat-bg-banner-actions">
+            <a href="#providers" class="btn-sahulat-primary">
+              <span>Explore Providers</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="contact.html" class="btn-sahulat-outline">
+              <span>Talk to Support</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section> -->
+  <!-- ================= SAHULAT FOOTER (NAVBAR LINKS + SERVICES LINKS) ================= -->
+<footer class="sahulat-footer">
+    <div class="sahulat-footer-container">
+      <div class="sahulat-footer-grid">
+
+        <div class="sahulat-footer-brand">
+          <a href="index.html" class="sahulat-footer-logo">Sahulat <span>سہولت</span></a>
+          <p class="sahulat-footer-text">
+            Everyday home services, health care, utility bills, and tutoring with clear PKR pricing.
+          </p>
+        </div>
+
+        <nav class="sahulat-footer-col" aria-label="Footer navigation links">
+          <h2 class="sahulat-footer-title">Navigation</h2>
+          <ul class="sahulat-footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="#providers">Providers</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="sahulat-footer-col">
+          <h2 class="sahulat-footer-title">Services</h2>
+          <ul class="sahulat-footer-list">
+            <li><a href="#providers">Home Services</a></li>
+            <li><a href="#providers">Health</a></li>
+            <li><a href="#providers">Bills & Top-ups</a></li>
+            <li><a href="#providers">Education</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="sahulat-footer-bottom">
+        <span>© 2026 Sahulat. All rights reserved.</span>
+        <span>Karachi & Local Areas</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      duration: 600,
+      easing: 'ease-out-cubic'
+    });
+
+    // Subtle scroll shadow on sticky navbar
+    const topHeader = document.getElementById('topHeader');
+    window.addEventListener('scroll', () => {
+      topHeader.classList.toggle('is-scrolled', window.scrollY > 10);
+    }, { passive: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* ================= CENTERED PINTEREST-STYLE GRID MASONRY ================= */
+.sahulat-pin-gallery-section {
+  background-color: var(--mint-surface);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sahulat-gallery-header {
+  max-width: 680px;
+}
+
+/* Centering wrapper for the masonry grid */
+.sahulat-pin-board-wrap {
+  max-width: 1140px;
+  margin-inline: auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* CSS Grid Masonry (Pinterest feel with natural varied heights) */
+.sahulat-pin-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 115px;
+  grid-auto-flow: dense;
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .sahulat-pin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 1200px) {
+  .sahulat-pin-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 125px;
+    gap: var(--space-3);
+  }
+}
+
+/* Pin Card — Clean light surface, crisp border, no heavy blue/dark shadow */
+.pin-card {
+  grid-row: span 3;
+  background-color: var(--page-white);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .pin-card.pin-span-2 {
+    grid-row: span 3;
+  }
+
+  .pin-card.pin-span-3 {
+    grid-row: span 4;
+  }
+}
+
+.pin-card:hover,
+.pin-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--sahulat-green);
+}
+
+/* Clean Image Container (No tint, no dark scrim, no shadow over image) */
+.pin-img-box {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 150px;
+  overflow: hidden;
+  background-color: var(--mint-surface);
+}
+
+.pin-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: none;
+  transition: transform 0.45s ease;
+}
+
+.pin-card:hover .pin-img-box img,
+.pin-card:focus-within .pin-img-box img {
+  transform: scale(1.04);
+}
+
+/* Pin Caption Below Image */
+.pin-card-body {
+  padding: 14px 16px;
+  background-color: var(--page-white);
+  border-top: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.pin-chip {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+}
+
+.chip-green {
+  background-color: var(--mint-surface);
+  color: var(--sahulat-green);
+  border: 1px solid var(--border-light);
+}
+
+.chip-blue {
+  background-color: #EEF4FB;
+  color: var(--sahulat-blue);
+  border: 1px solid #D3E2F2;
+}
+
+.pin-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sahulat-ink);
+  margin-bottom: 4px;
+}
+
+.pin-card-text {
+  font-size: 0.84rem;
+  color: var(--sahulat-body);
+  line-height: 1.45;
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-card,
+  .pin-img-box img {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,403 @@
+/* =========================================================
+   SAHULAT DESIGN SYSTEM — OFFICIAL TOKENS & BASE STYLES
+   ========================================================= */
+:root {
+  /* Core Palette (Task Paper MWAD-B) */
+  --sahulat-green: #1E7A3E;      /* Primary buttons, links */
+  --fresh-green: #2E9B4F;        /* Accents, verified badges, success */
+  --sahulat-blue: #1D5FA8;       /* Secondary, info */
+  --sahulat-ink: #0F2A4A;        /* Headings */
+  --sahulat-body: #2B3644;       /* Body text on white */
+  --mint-surface: #F3F8F4;       /* Cards & soft surfaces */
+  --page-white: #FFFFFF;         /* Page background */
+  --border-light: #DCE7DF;       /* Subtle clean divider */
+
+  /* Typography */
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 8px Spacing Scale & 8-12px Radius */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+}
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  background-color: var(--page-white);
+  color: var(--sahulat-body);
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--sahulat-ink);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Keyboard Focus Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--sahulat-blue);
+  outline-offset: 2px;
+}
+
+/* Utility Brand Color Classes */
+.text-sahulat-green { color: var(--sahulat-green); }
+.text-fresh-green { color: var(--fresh-green); }
+.text-sahulat-blue { color: var(--sahulat-blue); }
+.text-ink { color: var(--sahulat-ink); }
+.text-body-muted { color: var(--sahulat-body); }
+
+/* ================= 1. RESPONSIVE STICKY NAVBAR ================= */
+.sahulat-header {
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  transition: box-shadow 0.25s ease;
+}
+
+.sahulat-header.is-scrolled {
+  box-shadow: 0 8px 24px rgba(15, 42, 74, 0.08);
+}
+
+.sahulat-navbar {
+  min-height: 72px;
+  padding-block: var(--space-1);
+}
+
+/* Logo */
+.sahulat-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sahulat-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--sahulat-green);
+  color: var(--page-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.sahulat-brand:hover .sahulat-logo-icon {
+  background-color: var(--fresh-green);
+  transform: scale(1.04);
+}
+
+.sahulat-logo-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--sahulat-ink);
+  letter-spacing: -0.02em;
+}
+
+.sahulat-tagline {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sahulat-green);
+  margin-left: 4px;
+}
+
+/* Nav Links */
+.sahulat-navbar .nav-link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sahulat-body);
+  padding: 8px 14px !important;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.sahulat-navbar .nav-link:hover,
+.sahulat-navbar .nav-link.active {
+  color: var(--sahulat-green);
+  background-color: var(--mint-surface);
+}
+
+/* Buttons */
+.btn-sahulat-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--sahulat-green);
+  color: var(--page-white);
+  border: 1px solid var(--sahulat-green);
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-sahulat-primary:hover {
+  background-color: #166030;
+  border-color: #166030;
+  color: var(--page-white);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(30, 122, 62, 0.22);
+}
+
+.btn-sahulat-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--mint-surface);
+  color: var(--sahulat-green);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-sahulat-outline:hover {
+  background-color: #e4f1e7;
+  border-color: var(--fresh-green);
+  color: var(--sahulat-green);
+}
+
+.btn-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--page-white);
+  color: var(--sahulat-blue);
+  border: 1px solid #C8D9EC;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-lang-toggle:hover {
+  background-color: #F0F6FC;
+  border-color: var(--sahulat-blue);
+}
+
+/* Custom Mobile Toggler */
+.sahulat-toggler {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background-color: var(--page-white);
+  color: var(--sahulat-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sahulat-toggler:hover {
+  background-color: var(--mint-surface);
+  color: var(--sahulat-green);
+}
+
+/* Mobile Responsive Adjustments (375px & 768px) */
+@media (max-width: 991.98px) {
+  .sahulat-navbar .navbar-collapse {
+    background-color: var(--page-white);
+    margin-top: 12px;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 14px 30px rgba(15, 42, 74, 0.08);
+  }
+}
+
+/* ================= 2. HERO SECTION ================= */
+.sahulat-hero {
+  background: linear-gradient(180deg, var(--mint-surface) 0%, var(--page-white) 100%);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sahulat-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--page-white);
+  color: var(--sahulat-blue);
+  border: 1px solid #D3E2F2;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sahulat-hero-title {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sahulat-hero-subtitle {
+  font-size: 1.02rem;
+  color: var(--sahulat-body);
+  max-width: 540px;
+}
+
+/* Search Box */
+.sahulat-search-box {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  background-color: var(--page-white);
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-light);
+  box-shadow: 0 10px 26px rgba(15, 42, 74, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sahulat-search-box:focus-within {
+  border-color: var(--sahulat-green);
+  box-shadow: 0 12px 28px rgba(30, 122, 62, 0.12);
+}
+
+.search-input-group {
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--sahulat-blue);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.sahulat-search-input {
+  border: 0;
+  padding-left: 36px;
+  font-size: 0.95rem;
+  color: var(--sahulat-ink);
+  background: transparent;
+}
+
+.sahulat-search-input:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+@media (max-width: 575.98px) {
+  .sahulat-search-box {
+    flex-direction: column;
+  }
+
+  .search-submit-btn {
+    width: 100%;
+  }
+}
+
+/* Hero Visual & Floating Status Card */
+.sahulat-hero-visual {
+  position: relative;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+.hero-image-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background-color: var(--mint-surface);
+  box-shadow: 0 16px 36px rgba(15, 42, 74, 0.08);
+}
+
+.hero-image-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.hero-image-card:hover img {
+  transform: scale(1.03);
+}
+
+.hero-status-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--page-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  box-shadow: 0 12px 28px rgba(15, 42, 74, 0.1);
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .hero-status-card {
+    position: absolute;
+    bottom: -16px;
+    left: 20px;
+    margin-top: 0;
+  }
+}
+
+.status-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--mint-surface);
+  color: var(--fresh-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

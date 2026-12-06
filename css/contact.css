@@ -1,0 +1,242 @@
+/* ================= PURE CSS MOBILE NAV TOGGLE ================= */
+@media (max-width: 991.98px) {
+  .sahulat-css-collapse {
+    display: none;
+  }
+
+  .css-nav-checkbox:checked + .sahulat-css-collapse {
+    display: block;
+    background-color: var(--page-white);
+    margin-top: 12px;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+  }
+}
+
+/* ================= CONTACT PAGE (PURE HTML + CSS) ================= */
+.sahulat-contact-hero {
+  background: linear-gradient(180deg, var(--mint-surface) 0%, var(--page-white) 100%);
+  padding: var(--space-6) 0 var(--space-4);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.contact-sla-card {
+  background-color: var(--page-white);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.sla-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--fresh-green);
+  flex-shrink: 0;
+}
+
+.sahulat-contact-main {
+  background-color: var(--page-white);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.contact-info-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background-color: var(--mint-surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-info-tile:hover,
+.contact-info-tile:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--sahulat-green);
+  background-color: var(--page-white);
+}
+
+.contact-tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.contact-tile-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sahulat-green);
+  text-decoration: none;
+}
+
+.contact-tile-link.link-blue {
+  color: var(--sahulat-blue);
+}
+
+.contact-tile-link:hover {
+  text-decoration: underline;
+}
+
+.sahulat-contact-form-card {
+  background-color: var(--page-white);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+@media (max-width: 575.98px) {
+  .sahulat-contact-form-card {
+    padding: var(--space-3);
+  }
+}
+
+/* CSS-Only Topic Chips via Radio Inputs */
+.topic-chip-label {
+  background-color: var(--mint-surface);
+  color: var(--sahulat-body);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.topic-chip-label:hover {
+  border-color: var(--sahulat-green);
+  color: var(--sahulat-green);
+}
+
+.topic-radio-input:checked + .topic-chip-label {
+  background-color: var(--sahulat-green);
+  border-color: var(--sahulat-green);
+  color: #FFFFFF;
+}
+
+.topic-radio-input:focus-visible + .topic-chip-label {
+  outline: 2px solid var(--sahulat-blue);
+  outline-offset: 2px;
+}
+
+/* Pure CSS Form Validation Hints */
+.sahulat-field-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--sahulat-body);
+  margin-top: 4px;
+}
+
+.sahulat-pure-form .sahulat-filter-control:user-invalid {
+  border-color: #C92A2A;
+}
+
+.sahulat-pure-form .sahulat-filter-control:user-invalid + .sahulat-field-hint {
+  color: #C92A2A;
+  font-weight: 600;
+}
+
+/* CSS :target Confirmation Banner */
+.sahulat-success-box {
+  display: none;
+  background-color: var(--mint-surface);
+  border: 1.5px solid var(--fresh-green);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.sahulat-success-box:target {
+  display: block;
+}
+
+.success-check-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--fresh-green);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pure HTML <details> FAQ Styling */
+.sahulat-faq-section {
+  background-color: var(--mint-surface);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sahulat-details-card {
+  background-color: var(--page-white);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sahulat-details-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--sahulat-ink);
+  cursor: pointer;
+}
+
+.sahulat-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sahulat-details-card[open] .sahulat-details-summary {
+  background-color: var(--mint-surface);
+  color: var(--sahulat-green);
+}
+
+.sahulat-details-card[open] .sahulat-details-summary i {
+  transform: rotate(180deg);
+}
+
+.sahulat-details-summary i {
+  transition: transform 0.2s ease;
+}
+
+.sahulat-details-body {
+  padding: 14px 20px 18px;
+  font-size: 0.92rem;
+  color: var(--sahulat-body);
+  border-top: 1px solid var(--border-light);
+}
+
+/* Footer */
+.sahulat-footer {
+  background-color: var(--page-white);
+  padding: var(--space-4) 0;
+}
+
+.border-bottom-sahulat {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.footer-nav-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sahulat-body);
+  text-decoration: none;
+}
+
+.footer-nav-link:hover {
+  color: var(--sahulat-green);
+}

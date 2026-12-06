@@ -1,0 +1,101 @@
+/* ================= PURE CSS SAHULAT FOOTER ================= */
+.sahulat-footer {
+  background-color: #F3F8F4;
+  color: #2B3644;
+  border-top: 1px solid #DCE8DF;
+  padding: 48px 0 24px;
+  font-family: 'Inter', sans-serif;
+  
+}
+
+.sahulat-footer-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.sahulat-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #DCE8DF;
+}
+
+.sahulat-footer-logo {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0F2A4A;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.sahulat-footer-logo span {
+  color: #1E7A3E;
+  font-size: 16px;
+  margin-left: 4px;
+}
+
+.sahulat-footer-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2B3644;
+  max-width: 320px;
+}
+
+.sahulat-footer-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F2A4A;
+}
+
+.sahulat-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sahulat-footer-list a {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2B3644;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sahulat-footer-list a:hover {
+  color: #1E7A3E;
+  transform: translateX(3px);
+}
+
+.sahulat-footer-list a:focus-visible,
+.sahulat-footer-logo:focus-visible {
+  outline: 2px solid #1D5FA8;
+  outline-offset: 2px;
+}
+
+.sahulat-footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #2B3644;
+}
+
+@media (min-width: 768px) {
+  .sahulat-footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
