@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Service — Sahulat Everyday Services</title>
+  <link rel="shortcut icon" href="images/icon.enc" type="image/x-icon">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* SAHULAT DESIGN TOKENS & RESET  */
+    :root {
+      --sahulat-green: #1E7A3E;
+      --fresh-green: #2E9B4F;
+      --sahulat-blue: #1D5FA8;
+      --sahulat-ink: #0F2A4A;
+      --sahulat-body: #2B3644;
+      --mint-surface: #F3F8F4;
+      --page-white: #FFFFFF;
+      --border-light: #DCE8DF;
+      --border-soft: #E5EFE8;
+      --blue-tint: #EEF4FB;
+      --blue-border: #C8D9EC;
+      --error-red: #B91C1C;
+      --error-bg: #FEF2F2;
+      --error-border: #FCA5A5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--sahulat-body);
+      background-color: var(--mint-surface);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    label:focus-visible {
+      outline: 2px solid var(--sahulat-blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* 1. SHARED SAHULAT HEADER*/
+    .sahulat-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--page-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sahulat-nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sahulat-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--sahulat-green);
+      color: var(--page-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .brand-text {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--sahulat-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text small {
+      color: var(--sahulat-green);
+      font-size: 15px;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sahulat-body);
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--mint-surface);
+      color: var(--sahulat-green);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      background-color: var(--sahulat-green);
+      color: var(--page-white);
+      border: 1.5px solid var(--sahulat-green);
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--fresh-green);
+      border-color: var(--fresh-green);
+    }
+
+    .btn-secondary-blue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      background-color: var(--blue-tint);
+      color: var(--sahulat-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary-blue:hover {
+      background-color: #DCE9F8;
+      border-color: var(--sahulat-blue);
+    }
+
+    /* Mobile Menu (Pure CSS Checkbox) */
+    .menu-checkbox {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--mint-surface);
+      cursor: pointer;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--sahulat-ink);
+      border-radius: 2px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      width: 100%;
+      background-color: var(--page-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .menu-checkbox:checked ~ .mobile-drawer {
+      display: block;
+    }
+
+    .mobile-links {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-links a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--sahulat-ink);
+      text-decoration: none;
+    }
+
+    .mobile-links a:hover,
+    .mobile-links a.active {
+      background-color: var(--mint-surface);
+      color: var(--sahulat-green);
+    }
+
+    @media (min-width: 992px) {
+      .nav-links,
+      .nav-cta {
+        display: flex;
+      }
+
+      .hamburger-btn,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /*2. PAGE HEADER & BREADCRUMB  */
+    .booking-page-top {
+      background-color: var(--page-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 28px 0;
+    }
+
+    .breadcrumb-nav {
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sahulat-body);
+    }
+
+    .breadcrumb-list a {
+      color: var(--sahulat-blue);
+      text-decoration: none;
+    }
+
+    .breadcrumb-list a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #6B7C8E;
+      font-size: 11px;
+    }
+
+    .page-title {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.8vw, 36px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--sahulat-ink);
+    }
+
+    .page-title span {
+      color: var(--sahulat-green);
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: var(--sahulat-body);
+      max-width: 660px;
+    }
+
+    /*  3. BOOKING WORKSPACE GRID  */
+    .booking-section {
+      padding: 40px 0 64px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .booking-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 32px;
+      }
+    }
+
+    /* Selected Provider Summary Card */
+    .provider-summary-card {
+      background-color: var(--page-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .provider-summary-card {
+        position: sticky;
+        top: 96px;
+      }
+    }
+
+    .card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--blue-tint);
+      color: var(--sahulat-blue);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .provider-profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .provider-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      background-color: var(--mint-surface);
+      color: var(--sahulat-green);
+      border: 1.5px solid var(--border-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .provider-name {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--sahulat-ink);
+    }
+
+    .provider-role {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--sahulat-green);
+    }
+
+    .provider-meta-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 14px;
+      background-color: var(--mint-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .provider-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .provider-meta-key {
+      color: var(--sahulat-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .provider-meta-key i {
+      color: var(--sahulat-blue);
+      width: 14px;
+      text-align: center;
+    }
+
+    .provider-meta-val {
+      font-weight: 600;
+      color: var(--sahulat-ink);
+      text-align: right;
+    }
+
+    .provider-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Booking Form Card */
+    .booking-form-card {
+      background-color: var(--page-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .booking-form-card {
+        padding: 32px;
+      }
+    }
+
+    .form-card-header {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .form-card-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sahulat-ink);
+    }
+
+    .form-card-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--sahulat-body);
+    }
+
+    /* Pure CSS Success Message via :target */
+    .booking-success-box {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--mint-surface);
+      border: 1.5px solid var(--fresh-green);
+      color: var(--sahulat-ink);
+    }
+
+    .booking-success-box:target {
+      display: block;
+    }
+
+    .success-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .success-top i {
+      color: var(--sahulat-green);
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    .success-title {
+      margin: 0 0 2px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--sahulat-ink);
+    }
+
+    .success-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--sahulat-body);
+    }
+
+    .status-pending-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--blue-tint);
+      color: var(--sahulat-blue);
+      border: 1px solid var(--blue-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Form Fields */
+    .form-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .form-fields-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--sahulat-ink);
+      margin-bottom: 6px;
+    }
+
+    .req-star {
+      color: var(--sahulat-green);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--page-white);
+      color: var(--sahulat-body);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:hover {
+      border-color: #B7CEBE;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--sahulat-blue);
+      box-shadow: 0 0 0 3px rgba(29, 95, 168, 0.14);
+    }
+
+    textarea.form-control {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    /* Pure CSS Field-Level Validation Error States */
+    .field-error-msg {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--error-red);
+    }
+
+    .sahulat-booking-form .form-control:user-invalid {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+    }
+
+    .sahulat-booking-form .form-control:user-invalid:focus {
+      border-color: var(--error-red);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    }
+
+    .sahulat-booking-form .form-control:user-invalid ~ .field-error-msg {
+      display: flex;
+    }
+
+    .form-submit-row {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-confirm-booking {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--sahulat-green);
+      background-color: var(--sahulat-green);
+      color: var(--page-white);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-confirm-booking:hover {
+      background-color: var(--fresh-green);
+      border-color: var(--fresh-green);
+    }
+
+    /*  4. SHARED SAHULAT FOOTER (PURE CSS)  */
+    .sahulat-footer {
+      background-color: var(--page-white);
+      color: var(--sahulat-body);
+      border-top: 1px solid var(--border-light);
+      padding: 48px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .footer-desc {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--sahulat-body);
+      max-width: 320px;
+    }
+
+    .footer-heading {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sahulat-ink);
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-list a {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sahulat-body);
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-list a:hover {
+      color: var(--sahulat-green);
+      transform: translateX(3px);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--sahulat-body);
+    }
+  </style>
+</head>
+<body>
+
+  <!--  1. SHARED SAHULAT HEADER -->
+  <header class="sahulat-header">
+    <nav class="sahulat-nav" aria-label="Main navigation">
+      <div class="container nav-inner">
+
+        <a class="sahulat-brand" href="index.html">
+          <span class="brand-icon" aria-hidden="true">
+            <i class="fa-solid fa-house-circle-check"></i>
+          </span>
+          <span class="brand-text">Sahulat <small>سہولت</small></span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="index.html#providers">Providers</a></li>
+          <li><a class="nav-link active" href="booking.html" aria-current="page">Booking</a></li>
+          <li><a class="nav-link" href="my-bookings.html">My Bookings</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="my-bookings.html" class="btn-secondary-blue">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span>My Bookings</span>
+          </a>
+        </div>
+
+        <input type="checkbox" id="mobileMenuToggle" class="menu-checkbox">
+        <label for="mobileMenuToggle" class="hamburger-btn" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <div class="mobile-drawer">
+          <ul class="mobile-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#providers">Providers</a></li>
+            <li><a class="active" href="booking.html" aria-current="page">Booking</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a href="my-bookings.html" class="btn-secondary-blue" style="width: 100%;">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span>My Bookings</span>
+          </a>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. PAGE HEADING & BREADCRUMB -->
+    <section class="booking-page-top" aria-labelledby="bookingHeading">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li><a href="index.html">Home</a></li>
+            <li class="breadcrumb-sep" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></li>
+            <li><a href="index.html#providers">Providers</a></li>
+            <li class="breadcrumb-sep" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></li>
+            <li aria-current="page">Booking Form</li>
+          </ol>
+        </nav>
+
+        <h1 class="page-title" id="bookingHeading">Book Your <span>Service Appointment</span></h1>
+        <p class="page-subtitle">
+          Complete your personal and appointment details below to schedule your selected Sahulat provider.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. BOOKING FORM & SELECTED PROVIDER  -->
+    <section class="booking-section" aria-label="Service booking workspace">
+      <div class="container">
+        <div class="booking-grid">
+
+          <!-- Left Column: Selected Provider Information -->
+          <aside class="provider-summary-card" aria-label="Selected provider details">
+            <span class="card-eyebrow">
+              <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+              <span>Selected Provider</span>
+            </span>
+
+            <div class="provider-profile-head">
+              <div class="provider-avatar" aria-hidden="true">TR</div>
+              <div>
+                <h2 class="provider-name">Tariq Mahmood</h2>
+                <p class="provider-role">Home Services • Electrician & UPS Repair</p>
+              </div>
+            </div>
+
+            <ul class="provider-meta-list">
+              <li class="provider-meta-row">
+                <span class="provider-meta-key"><i class="fa-solid fa-star" aria-hidden="true"></i> Rating</span>
+                <span class="provider-meta-val">4.9 ★ (128 bookings)</span>
+              </li>
+              <li class="provider-meta-row">
+                <span class="provider-meta-key"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Base Area</span>
+                <span class="provider-meta-val">Karsaz & Gulshan-e-Iqbal</span>
+              </li>
+              <li class="provider-meta-row">
+                <span class="provider-meta-key"><i class="fa-solid fa-tag" aria-hidden="true"></i> Starting Rate</span>
+                <span class="provider-meta-val">PKR 800</span>
+              </li>
+              <li class="provider-meta-row">
+                <span class="provider-meta-key"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verification</span>
+                <span class="provider-meta-val">CNIC & Skill Verified</span>
+              </li>
+            </ul>
+
+            <div class="provider-actions">
+              <a href="index.html#providers" class="btn-secondary-blue">
+                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                <span>Change Provider</span>
+              </a>
+              <a href="my-bookings.html" class="btn-secondary-blue">
+                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                <span>View My Bookings</span>
+              </a>
+            </div>
+          </aside>
+
+          <!-- Right Column: Required Booking Form (Pure HTML5 + CSS3) -->
+          <div class="booking-form-card">
+            <div class="form-card-header">
+              <h2 class="form-card-title">Appointment Details</h2>
+              <p class="form-card-note">All fields marked with <span class="req-star" aria-hidden="true">*</span> are required.</p>
+            </div>
+
+            <!-- Pure CSS Success Banner (:target) -->
+            <div id="booking-confirmed" class="booking-success-box" role="status" aria-live="polite">
+              <div class="success-top">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <div>
+                  <h3 class="success-title">Booking Request Submitted</h3>
+                  <p class="success-desc">
+                    Your appointment request has been recorded and assigned a Pending status for provider confirmation.
+                  </p>
+                  <span class="status-pending-badge">
+                    <i class="fa-regular fa-hourglass-half" aria-hidden="true"></i>
+                    <span>Status: Pending</span>
+                  </span>
+                </div>
+              </div>
+              <div class="success-actions">
+                <a href="my-bookings.html" class="btn-primary">
+                  <span>Open My Bookings</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <form action="#booking-confirmed" method="get" class="sahulat-booking-form">
+              <input type="hidden" name="provider" value="Tariq Mahmood">
+              <input type="hidden" name="status" value="Pending">
+
+              <div class="form-fields-grid">
+
+                <!-- 1. Full Name -->
+                <div class="form-field">
+                  <label for="fullName" class="form-label">Full Name <span class="req-star" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    autocomplete="name"
+                    required
+                  >
+                  <span class="field-error-msg" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>Please enter your full name (at least 2 characters).</span>
+                  </span>
+                </div>
+
+                <!-- 2. Phone Number -->
+                <div class="form-field">
+                  <label for="phoneNumber" class="form-label">Phone Number <span class="req-star" aria-hidden="true">*</span></label>
+                  <input
+                    type="tel"
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    class="form-control"
+                    placeholder="0300-1234567"
+                    pattern="^(\+92|0)?3[0-9]{2}-?[0-9]{7}$"
+                    autocomplete="tel"
+                    required
+                  >
+                  <span class="field-error-msg" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>Please enter a valid mobile number (e.g., 0300-1234567).</span>
+                  </span>
+                </div>
+
+                <!-- 3. Area -->
+                <div class="form-field">
+                  <label for="areaSelect" class="form-label">Area <span class="req-star" aria-hidden="true">*</span></label>
+                  <select id="areaSelect" name="area" class="form-control" required>
+                    <option value="">Select your area</option>
+                    <option value="Karsaz">Karsaz</option>
+                    <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</option>
+                    <option value="PECHS">PECHS</option>
+                    <option value="DHA">DHA</option>
+                    <option value="Clifton">Clifton</option>
+                    <option value="North Nazimabad">North Nazimabad</option>
+                  </select>
+                  <span class="field-error-msg" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>Please select your neighborhood or area.</span>
+                  </span>
+                </div>
+
+                <!-- 4. Preferred Date -->
+                <div class="form-field">
+                  <label for="preferredDate" class="form-label">Preferred Date <span class="req-star" aria-hidden="true">*</span></label>
+                  <input
+                    type="date"
+                    id="preferredDate"
+                    name="preferredDate"
+                    class="form-control"
+                    min="2026-12-06"
+                    required
+                  >
+                  <span class="field-error-msg" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>Please choose a valid appointment date (Dec 6, 2026 or later).</span>
+                  </span>
+                </div>
+
+                <!-- 5. Preferred Time Slot -->
+                <div class="form-field field-full">
+                  <label for="preferredTimeSlot" class="form-label">Preferred Time Slot <span class="req-star" aria-hidden="true">*</span></label>
+                  <select id="preferredTimeSlot" name="preferredTimeSlot" class="form-control" required>
+                    <option value="">Choose a time slot</option>
+                    <option value="Morning (9:00 AM – 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
+                    <option value="Afternoon (12:30 PM – 4:00 PM)">Afternoon (12:30 PM – 4:00 PM)</option>
+                    <option value="Evening (4:30 PM – 8:30 PM)">Evening (4:30 PM – 8:30 PM)</option>
+                  </select>
+                  <span class="field-error-msg" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>Please select a preferred time slot.</span>
+                  </span>
+                </div>
+
+                <!-- 6. Additional Notes -->
+                <div class="form-field field-full">
+                  <label for="additionalNotes" class="form-label">Additional Notes <span class="req-star" aria-hidden="true">*</span></label>
+                  <textarea
+                    id="additionalNotes"
+                    name="additionalNotes"
+                    class="form-control"
+                    placeholder="Share street/house landmark, exact issue, or special instructions..."
+                    minlength="8"
+                    maxlength="500"
+                    required
+                  ></textarea>
+                  <span class="field-error-msg" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>Please provide additional notes (at least 8 characters).</span>
+                  </span>
+                </div>
+
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn-confirm-booking">
+                  <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                  <span>Confirm Booking</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--  4. SHARED SAHULAT FOOTER  -->
+  <footer class="sahulat-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <a href="index.html" class="sahulat-brand">
+            <span class="brand-icon" aria-hidden="true">
+              <i class="fa-solid fa-house-circle-check"></i>
+            </span>
+            <span class="brand-text">Sahulat <small>سہولت</small></span>
+          </a>
+          <p class="footer-desc">
+            Everyday home services, health care, utility bills, and tutoring with clear PKR pricing.
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#providers">Providers</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer-heading">Services</h2>
+          <ul class="footer-list">
+            <li><a href="services.html#core-services">Home Services</a></li>
+            <li><a href="services.html#core-services">Health</a></li>
+            <li><a href="services.html#core-services">Bills & Top-ups</a></li>
+            <li><a href="services.html#core-services">Education</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Sahulat Everyday Services. All rights reserved.</span>
+        <span>Karachi & Local Areas • Pure HTML5 & CSS3</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
